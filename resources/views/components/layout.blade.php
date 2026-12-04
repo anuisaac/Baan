@@ -1,38 +1,33 @@
-
-<!doctype html>
-
-<html lang="en">
-
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Baan</title>
+    <title>{{ config('app.name', 'Laravel') }}</title>
+
+    <!-- Required for Breeze Navbar styling & dropdown/mobile interactivity -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
     <link rel="stylesheet" type="text/css" href="/app.css" />
 </head>
 
-<body>
+<body class="font-sans antialiased">
 
-    <nav class="navbar navbar-expand-lg navbar-light pl-5" >
+    <div class="min-h-screen bg-gray-100">
 
-        <img src="/images/logo.webp" height= "20px" width=""20px />
-    <a class="navbar-brand font-14 pl-1" href="/post" style="color:#e9d5ff;">Baan</a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNavDropdown">
-        <ul class="navbar-nav">
-        <li class="nav-item active">
-            <a class="nav-link font-14" href="/" style="color:white">Home <span class="sr-only">(current)</span></a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link font-14" href="/about" style="color:white">About</a>
-        </li>
-        </ul>
+        <!-- Include the Breeze Navbar -->
+        @include('layouts.navigation')
+
+
+
+        <main>
+            <?php echo $slot ?>
+        </main>
+
     </div>
-    </nav>
-   
-    <?php echo $slot ?>
 
     <footer class="footer">
         <p class="font-14 mt-4 text-center p-2">Powered by Laravel</p>

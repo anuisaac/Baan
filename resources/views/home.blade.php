@@ -10,11 +10,12 @@
         
     </section>
    
+   
     <div class="container">
 
     <div class="row mt-2">
         
-        @foreach( $posts as $post )
+        @forelse( $posts as $post )
        
         <div class="col-4 post-card mb-3 mr-3 px-0">
             <div class="post-header float-right mb-2 w-100">
@@ -65,7 +66,12 @@
           
         </div><!--end of post-card-->
 
-        @endforeach   
+         @empty
+
+            <p>No posts found.</p>         
+
+        @endforelse   
+        
         <br>
         
         
