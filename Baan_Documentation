@@ -1,0 +1,11 @@
+04-december 2026
+Updated the layout page.
+Protected post manipulation to authorissed users by introducing auth middleware to the corresponding routes
+Added Post Policy to authorise update and delete options.
+Updated the update and delete methods in the PostPolicy.php file to check if authenticated user_id matches the user_id of the post
+In home.blade.php wrapped the update and delete buttons using can directive, passing $post variable.
+Created a migration to add user_id column to table posts.
+Updated the up and down methods of the newly created migration to include the user_id as foreign key and run the migrations.
+Updated Post and User model to create the eloquent realtion 
+User hasMany Post and
+Post belongsTo User

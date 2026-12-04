@@ -29,10 +29,8 @@ class PostController extends Controller
             'title' => 'required',
             'content'  => 'required'
          ] );
-         //$validated = 1;
         
-            //dd($validated);
-        $post = Post::create($validated);
+        $post = $request->user()->posts()->create($validated);
         return redirect('/')->with( 'success', 'New post created.' ); 
 
     }

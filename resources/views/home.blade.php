@@ -30,9 +30,12 @@
                     
                     
                         <div class="card-actions">
-                        <a href="{{ route('edit.post', $post->id  ) }}">
-                            <button class="btn-update">Update</button>
-                        </a>
+                        @can('update', $post)
+                            <a href="{{ route('edit.post', $post->id  ) }}">
+                                <button class="btn-update">Update</button>
+                            </a>
+                        @endcan
+                        @can('delete', $post)
                         <form action="{{ route('delete.post', $post->id  ) }}" method="POST">
                             @csrf 
                             @method('DELETE')
@@ -41,6 +44,7 @@
                                 Delete
                             </button>
                         </form>  
+                        @endcan
                         </div><!--end of card actions-->
                 
                     
