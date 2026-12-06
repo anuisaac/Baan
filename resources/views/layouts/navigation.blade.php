@@ -5,7 +5,7 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                     <a href="{{ Auth::check() ? route('dashboard') : url('/') }}">
+                     <a href="/">
                         <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
                     </a>
                 </div>
@@ -56,9 +56,15 @@
                         </x-slot>
                     </x-dropdown>
                 @else
-                    <a href="{{ route('login') }}" class="text-sm text-purple-300 hover:text-white">Log in</a>
-                    <a href="{{ route('register') }}" class="ms-4 text-sm text-white p-2 bg-indigo-600 rounded-md hover:bg-indigo-700">Register</a>
+
+                    <a href="{{ route('login') }}" class="text-sm text-purple-300 hover:text-white" style="text-decoration:none;">
+                        Log in</a>
+
+                    <a href="{{ route('register') }}" class="ms-4 text-sm text-white p-2 bg-indigo-600 rounded-md hover:bg-indigo-700" style="text-decoration:none;">
+                        Register</a>
+
                 @endauth
+
             </div>
 
             <!-- Hamburger -->

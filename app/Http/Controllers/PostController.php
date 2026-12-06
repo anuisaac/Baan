@@ -22,14 +22,13 @@ class PostController extends Controller
 
         $title = $request->title;
         $content = $request->content;
-        //dd($title);
-        //validation code to be added
-
-        $validated = $request->validate( [ 
-            'title' => 'required',
-            'content'  => 'required'
-         ] );
         
+        //validation code 
+
+        $validated = $request->validate([
+        'title' => 'required|string|min:3|max:255',
+        'content' => 'required|string|min:10',
+    ]);
         $post = $request->user()->posts()->create($validated);
         return redirect('/')->with( 'success', 'New post created.' ); 
 
@@ -54,10 +53,12 @@ class PostController extends Controller
     }
         public function update( Request $request ) {
             $post = Post::find($request->id);
-            $validated = $request->validate( [ 
-                'title' => 'required',
-                'content' => 'required'
-            ] );
+           
+            $validated = $request->validate([
+                'title' => 'required|string|min:3|max:255',
+                'content' => 'required|string|min:10',
+            ]);
+
             $post->update($validated);
             return back()->with('success', 'Post updated.');
 
