@@ -13,11 +13,13 @@
                 <!-- Desktop Navigation Links (Only visible when logged in) -->
                 @auth
                     <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex text-purple-400">
-                        <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                        <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')"
+                                     class="text-purple-400">
                             {{ __('Dashboard') }}
                         </x-nav-link>
 
-                        <x-nav-link :href="route('posts.create')" :active="request()->routeIs('posts.create')">
+                        <x-nav-link :href="route('posts.create')" :active="request()->routeIs('posts.create')"
+                                     class="text-purple-400">
                             {{ __('New Post') }}
                         </x-nav-link>
                     </div>

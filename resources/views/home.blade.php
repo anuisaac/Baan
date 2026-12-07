@@ -18,40 +18,43 @@
         @forelse( $posts as $post )
        
         <div class="col-4 post-card mb-3 mr-3 px-0">
-            <div class="post-header float-right mb-2 w-100">
 
-                    <a href="{{ route( 'view.post', $post->id ) }}" 
-                    style="color:white;text-decoration:none;">
-                        <h2 class="post-heading p-2"> {{ $post->title }} </a>
-                        @if($post->created_at->gt(now()->subDays(3)))
-                            <span class="new-badge">NEW</span>
-                        @endif
+            <div class="post-header mb-2 w-100">
+
+                  
+                        <h2 class="post-heading p-2">   
+
+                            <a href="{{ route( 'posts.view', $post->id ) }}" 
+                                    style="color:white;text-decoration:none;">{{ $post->title }} 
+                            @if($post->created_at->gt(now()->subDays(3)))</a>
+                                <span class="new-badge">NEW</span>
+                            @endif
+
                         </h2> 
-                    
-                    
-                        <div class="card-actions">
-                        @can('update', $post)
-                            <a href="{{ route('edit.post', $post->id  ) }}">
-                                <button class="btn-update">Update</button>
-                            </a>
-                        @endcan
-                        @can('delete', $post)
-                        <form action="{{ route('delete.post', $post->id  ) }}" method="POST">
-                            @csrf 
-                            @method('DELETE')
-                            <button type="submit" class="btn-delete"  
-                                onclick="confirm('Are you sure you want to delete this post?')">
-                                Delete
-                            </button>
-                        </form>  
-                        @endcan
-                        </div><!--end of card actions-->
-                
-                    
-                    
-                    
-                
-                </div><!--end of post-header--> 
+
+                        @canany( ['update','delete'], $post )
+
+                            <div class="card-actions">
+                            @can('update', $post)
+                                <a href="{{ route('posts.edit', $post->id  ) }}">
+                                    <button class="btn-update">Update</button>
+                                </a>
+                            @endcan
+                            @can('delete', $post)
+                            <form action="{{ route('posts.delete', $post->id  ) }}" method="POST">
+                                @csrf 
+                                @method('DELETE')
+                                <button type="submit" class="btn-delete"  
+                                    onclick="return confirm('Are you sure you want to delete this post?')">
+                                    Delete
+                                </button>
+                            </form>  
+                            @endcan
+                            </div><!--end of card actions-->       
+
+                        @endcanany       
+                                    
+            </div><!--end of post-header--> 
             
            
             <div class="post-content text-justify" >

@@ -9,3 +9,6 @@ Updated the up and down methods of the newly created migration to include the us
 Updated Post and User model to create the eloquent realtion 
 User hasMany Post and
 Post belongsTo User
+07-December
+Made changes in the route names to standard laravel naming.
+Slight changes in the home page lile nav link colors and post header alignment. 

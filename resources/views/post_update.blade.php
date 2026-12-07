@@ -4,7 +4,7 @@
 
         <div  class="col-10 bg-purple mx-auto py-2" >  
 
-        <form action="{{ route( 'update.post', $post->id ) }}" method="post" class="w-75 mx-auto">
+        <form action="{{ route( 'posts.update', $post->id ) }}" method="post" class="w-75 mx-auto">
 
             <h2 class="heading-purple mt-2 pb-2">Edit your Post</h2>
 
@@ -35,7 +35,7 @@
             <br>
             <span style="color:#4c1d95;">{{ session('success')}}</span>
             @if(session('success'))
-                <a href="{{ route('view.post', $post->id) }}">View Post</a>
+                <a href="{{ route('posts.view', $post->id) }}">View Post</a>
             @endif
         </form>
 
