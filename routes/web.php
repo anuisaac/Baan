@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
 
 // Public routes (anyone can view posts)
 Route::get('/', [ PostController::class, 'index'  ])->name('posts.index');
@@ -14,12 +15,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/posts', [ PostController::class, 'store' ])->name('posts.store');
     Route::get('posts/{post}/edit', [ PostController::class, 'edit' ])->name('posts.edit');
     Route::put('posts/{post}', [ PostController::class, 'update' ] )->name('posts.update');
-    Route::delete('post/{id}', [ PostController::class, 'delete' ] )->name('posts.delete');
+    Route::delete('post/{post}', [ PostController::class, 'delete' ] )->name('posts.delete');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [ DashboardController::class, 'index' ]
+)->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

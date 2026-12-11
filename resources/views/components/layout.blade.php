@@ -43,7 +43,7 @@
         </p>
 
         <p class="text-xs text-purple-200 mt-2">
-            Built with Laravel and Tailwind CSS.
+            Powered By Laravel.
         </p>
 
     </div>

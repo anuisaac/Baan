@@ -64,9 +64,9 @@
                     @if(strlen($post->content) > 190)          
                        {{ \Illuminate\Support\Str::limit(strip_tags($post->content), 140, ' .....') }}
                       
-                      <a href='/posts/view/$post->id' style='color: #d97706;'>read more</a> 
+                      <a href="{{ route('posts.view', $post->id) }}" style="color: #d97706;">read more</a> 
                                         
-                    @else echo $content;
+                    @else 
                          {!! $post->content !!}
                     @endif
                    

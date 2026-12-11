@@ -70,10 +70,9 @@ class PostController extends Controller
 
         }
 
-        public function delete($id ) {
+        public function delete( Post $post) {
 
             Gate::authorize('delete', $post);
-            $post = Post::findorFail( $id );
             $post->delete();
             return back();
         }
