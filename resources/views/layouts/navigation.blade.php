@@ -5,7 +5,7 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                     <a href="/">
+                     <a href="/" class="no-underline hover:no-underline">
                         <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
                     </a>
                 </div>
@@ -24,6 +24,7 @@
                         </x-nav-link>
                     </div>
                 @endauth
+
             </div>
 
             <!-- Settings Dropdown -->

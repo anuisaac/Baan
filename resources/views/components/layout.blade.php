@@ -33,11 +33,21 @@
 
     </div>
 
-    <footer class="footer">
+   
+    <footer class="bg-gray-900 text-gray-300 py-6 mt-10 footer">
+    <div class="max-w-7xl mx-auto px-6 text-center">
 
-        <p class="font-14 mt-4 text-center p-2">Powered by Laravel</p>
-        
-    </footer>
+        <p class="text-sm">
+            &copy; {{ date('Y') }} Post Management App.
+            All rights reserved.
+        </p>
+
+        <p class="text-xs text-purple-200 mt-2">
+            Built with Laravel and Tailwind CSS.
+        </p>
+
+    </div>
+</footer>
 
 </body>
 

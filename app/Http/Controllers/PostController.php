@@ -4,10 +4,14 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Post;
+use Illuminate\Support\Facades\Gate;
 
 class PostController extends Controller
 {
-    public function post() {
+    public function create() {
+
+        // Pass the model class when no record exists yet
+        Gate::authorize('create', Post::class);
 
         return view('post');
     }
@@ -41,9 +45,9 @@ class PostController extends Controller
 
     }
 
-    public function edit( $id ) {
+    public function edit( Request $request, $post ) {
         
-        $post = Post::findOrFail( $id );
+        $post = Post::findOrFail( $post );
         if(!$post)
         {
             echo "hi";
@@ -51,9 +55,11 @@ class PostController extends Controller
         //dd( $post );
         return view('post_update', compact('post'));
     }
-        public function update( Request $request ) {
-            $post = Post::find($request->id);
-           
+        public function update( Request $request, Post $post ) {
+                       
+            // Automatically resolves PostPolicy@update with ($user, $post)
+            Gate::authorize('update', $post);
+
             $validated = $request->validate([
                 'title' => 'required|string|min:3|max:255',
                 'content' => 'required|string|min:10',
@@ -66,6 +72,7 @@ class PostController extends Controller
 
         public function delete($id ) {
 
+            Gate::authorize('delete', $post);
             $post = Post::findorFail( $id );
             $post->delete();
             return back();

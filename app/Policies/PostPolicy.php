@@ -29,8 +29,9 @@ class PostPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return true; // Any logged-in user can create
     }
+
 
     /**
      * Determine whether the user can update the model.

@@ -4,7 +4,7 @@
         
         <div class="col-10 bg-purple mx-auto py-2" > 
 
-        <form action="/post" method="post" class="py-2 w-75 mx-auto">
+        <form action="/posts" method="post" class="py-2 w-75 mx-auto">
 
             <h2 class="heading-purple pb-2">Create a Post</h1>
 

@@ -10,10 +10,10 @@ Route::get('/posts/view/{id}', [ PostController::class, 'show' ] )->name('posts.
 
 // Protected routes (must be logged in)
 Route::middleware('auth')->group(function () {
-    Route::get('/posts/create', [ PostController::class, 'post' ] )->name('posts.create');
-    Route::post('/post', [ PostController::class, 'store' ])->name('posts.store');
-    Route::get('post/edit/{id}', [ PostController::class, 'edit' ])->name('posts.edit');
-    Route::put('posts/{id}', [ PostController::class, 'update' ] )->name('posts.update');
+    Route::get('/posts/create', [ PostController::class, 'create' ] )->name('posts.create');
+    Route::post('/posts', [ PostController::class, 'store' ])->name('posts.store');
+    Route::get('posts/{post}/edit', [ PostController::class, 'edit' ])->name('posts.edit');
+    Route::put('posts/{post}', [ PostController::class, 'update' ] )->name('posts.update');
     Route::delete('post/{id}', [ PostController::class, 'delete' ] )->name('posts.delete');
 });
 

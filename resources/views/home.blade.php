@@ -26,7 +26,8 @@
 
                             <a href="{{ route( 'posts.view', $post->id ) }}" 
                                     style="color:white;text-decoration:none;">{{ $post->title }} 
-                            @if($post->created_at->gt(now()->subDays(3)))</a>
+                            </a>
+                                    @if($post->created_at->gt(now()->subDays(3)))
                                 <span class="new-badge">NEW</span>
                             @endif
 
@@ -58,17 +59,19 @@
             
            
             <div class="post-content text-justify" >
-                 @php
-                 $content=$post->content;
-                      if(strlen($post->content) > 190)   {
-                      $content = substr( $post->content, 0, 140 );
-                      echo $content." ..... 
-                      <a href='/posts/view/$post->id' style='color: #d97706;'>read more</a>";   }
-                        
-                                       
-                 else echo $content;
-                  @endphp  
-                      </div><!--end of post-content-->
+                      
+                   
+                    @if(strlen($post->content) > 190)          
+                       {{ \Illuminate\Support\Str::limit(strip_tags($post->content), 140, ' .....') }}
+                      
+                      <a href='/posts/view/$post->id' style='color: #d97706;'>read more</a> 
+                                        
+                    @else echo $content;
+                         {!! $post->content !!}
+                    @endif
+                   
+              
+            </div><!--end of post-content-->
 
           
         </div><!--end of post-card-->
